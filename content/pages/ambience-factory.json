@@ -1,0 +1,16 @@
+{
+  "slug": "ambience-factory.html",
+  "title": "Ambience Factory | Origami Penguin",
+  "heading": "Ambience Factory",
+  "description": "Learn about Ambience Factory, a privately operated media-production tool with authorized YouTube publishing and analytics.",
+  "breadcrumbs": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "Ambience Factory"
+    }
+  ],
+  "body": "<p class=\"intro\">Ambience Factory is a privately operated content-production tool. It helps its operator create media and manage the YouTube channels they choose to connect.</p>\n<section><h2>What Factory does</h2><p>The operator uses Factory to prepare media, upload videos, apply thumbnails and metadata, organize playlists, schedule publication, and review channel and video analytics through YouTube API Services.</p><p>Each channel connection requires Google authorization. The operator chooses the Google account and YouTube channel for that connection. Factory checks the connected channel identity against its channel preset.</p></section>\n<section><h2>Private operation</h2><p>Factory is operated privately by its owner. This page provides public information about the tool and its Google integration. Channel connections and production controls are available through the operator’s private installation.</p></section>\n<section><h2>Privacy and terms</h2><p>Read how the Google connection works, what information Factory stores, and how to request deletion.</p><p><a class=\"btn\" href=\"/ambience-factory/privacy\">Read the privacy policy</a> <a href=\"/ambience-factory/terms\">Read the terms of use</a></p></section>\n<section><h2>Contact</h2><p>For support or privacy requests, email <a href=\"mailto:sergiongigi@gmail.com\">sergiongigi@gmail.com</a>.</p></section><nav aria-label=\"Ambience Factory information\"><a href=\"/ambience-factory\">About Ambience Factory</a> · <a href=\"/ambience-factory/privacy\">Privacy policy</a> · <a href=\"/ambience-factory/terms\">Terms of use</a></nav>"
+}

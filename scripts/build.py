@@ -114,7 +114,9 @@ def build():
         path=ROOT/name
         if not path.exists() or path.read_text(encoding='utf-8')!=content:
             changed.append(name)
-            if '--check' not in sys.argv:path.write_text(content, encoding='utf-8', newline='\n')
+            if '--check' not in sys.argv:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding='utf-8', newline='\n')
     if '--check' in sys.argv and changed:
         print('Generated files need updating: '+', '.join(changed)); return 1
     print(('Verified' if '--check' in sys.argv else 'Built')+f' {len(pages)} pages and sitemap')

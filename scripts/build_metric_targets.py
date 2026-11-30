@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
 def build(filenames=None):
     if filenames is None:filenames=[p['slug'] for p in json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))]+[json.loads(p.read_text(encoding='utf-8'))['slug'] for p in (ROOT/'content/pages').glob('*.json')]+[p['slug']+'.html' for p in json.loads((ROOT/'content/journal.json').read_text(encoding='utf-8'))]
-    pages=['/' if p.name=='index.html' else '/'+p.stem for p in [Path(f) for f in filenames] if p.suffix=='.html' and p.name!='404.html']
+    pages=['/' if f=='index.html' else '/'+Path(f).with_suffix('').as_posix() for f in filenames if Path(f).suffix=='.html' and f!='404.html']
     pdfs=['/'+p.relative_to(ROOT).as_posix() for p in (ROOT/'resources').rglob('*.pdf')]
     books=json.loads((ROOT/'content/books.json').read_text(encoding='utf-8'))['books']
     asins=set()

@@ -1,0 +1,20 @@
+{
+  "slug": "ambience-factory/terms.html",
+  "title": "Ambience Factory Terms of Use | Origami Penguin",
+  "heading": "Ambience Factory Terms of Use",
+  "description": "Terms for the private, operator-controlled Ambience Factory media-production tool and its YouTube integration.",
+  "breadcrumbs": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "Ambience Factory",
+      "url": "/ambience-factory"
+    },
+    {
+      "name": "Ambience Factory Terms of Use"
+    }
+  ],
+  "body": "<p>Effective November 30, 2026.</p>\n<h2>Private, operator-controlled use</h2><p>Ambience Factory is a privately operated tool for media creation and management of the operator’s authorized YouTube channels. These terms describe use of the tool and its public information pages.</p><p>The operator controls access to the private installation and decides which accounts, channels, media, and publishing actions to authorize.</p>\n<h2>Authorized channels and content</h2><p>Use Factory only with accounts, channels, and content you are authorized to manage. You are responsible for reviewing the selected channel, upload details, thumbnails, playlists, and schedule before authorizing a publishing action, and for holding the rights and permissions needed for your content.</p>\n<h2>YouTube API Services</h2><p>Factory uses YouTube API Services. Users of the YouTube features must agree to be bound by the <a href=\"https://www.youtube.com/t/terms\">YouTube Terms of Service</a>. Google authorization governs the permissions granted to Factory. The <a href=\"/ambience-factory/privacy\">Ambience Factory privacy policy</a> explains its use of Google data and how to revoke access or request deletion.</p>\n<h2>Availability and review</h2><p>Factory depends on its private installation and on third-party services, permissions, quotas, and API availability. Connections, uploads, scheduling, and analytics can fail or become unavailable. Review job results and the destination channel to confirm the outcome of an authorized action.</p>\n<h2>Ending a connection</h2><p>The operator can stop using the tool, revoke its access through <a href=\"https://myaccount.google.com/connections\">Google Account third-party connections</a>, and request manual deletion of Factory-controlled records. Content already published to YouTube requires a separate deletion action there.</p>\n<h2>Contact</h2><p>For support, access, privacy, or deletion questions, contact <a href=\"mailto:sergiongigi@gmail.com\">sergiongigi@gmail.com</a>.</p><nav aria-label=\"Ambience Factory information\"><a href=\"/ambience-factory\">About Ambience Factory</a> · <a href=\"/ambience-factory/privacy\">Privacy policy</a> · <a href=\"/ambience-factory/terms\">Terms of use</a></nav>"
+}

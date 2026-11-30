@@ -24,7 +24,8 @@ class Page(HTMLParser):
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files={p.name:p.read_text(encoding='utf-8') for p in ROOT.glob('*.html') if not p.name.startswith('google')}
+        files=list(ROOT.glob('*.html'))+list((ROOT/'ambience-factory').glob('*.html'))
+        cls.files={p.relative_to(ROOT).as_posix():p.read_text(encoding='utf-8') for p in files if not p.name.startswith('google')}
         cls.pages={n:Page(s) for n,s in cls.files.items()}
     def test_generated_pages_current(self):
         subprocess.run(['python','scripts/build.py','--check'],cwd=ROOT,check=True)
@@ -47,7 +48,7 @@ class SiteTests(unittest.TestCase):
                 path=u.path
                 target=name if not path else 'index.html' if path=='/' else unquote(path.lstrip('/'))
                 f=ROOT/target
-                if not f.exists() and not Path(target).suffix:target+='.html';f=ROOT/target
+                if not f.is_file() and not Path(target).suffix:target+='.html';f=ROOT/target
                 with self.subTest(page=name,link=href):
                     self.assertTrue(f.is_file(),href)
                     if u.fragment and target in self.pages:self.assertIn(u.fragment,self.pages[target].ids)
@@ -136,3 +137,4 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(json.loads((ROOT/'content/products.json').read_text(encoding='utf-8'))['teacherResources'],[])
 
 if __name__=='__main__':unittest.main()
+
