@@ -1,0 +1,11 @@
+{
+  "slug": "random-name-picker.html",
+  "heading": "Random classroom name picker",
+  "title": "Random classroom name picker | Origami Penguin",
+  "description": "Pick each name once per round. Use first names or nicknames, one per line. Names stay in this tab and clear when you leave or reload.",
+  "body": "<p>Pick each name once per round. Use first names or nicknames, one per line. Names stay in this tab and clear when you leave or reload.</p><section class=\"studio\" id=\"random-name-picker\"><div class=\"setup\"><label>Class list (up to 100 distinct names)<textarea id=\"names\" maxlength=\"3500\" rows=\"5\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"Alex&#10;Sam&#10;Taylor\"></textarea></label><button type=\"button\" id=\"make\">Pick a name</button><button type=\"button\" id=\"reset\">Restart round</button><button type=\"button\" id=\"clear\">Clear names</button></div><p role=\"status\" id=\"notice\"></p><div id=\"sheet\"></div></section><noscript>Enable JavaScript to use this tool.</noscript><aside class=\"related-experience\"><h2>Free classroom tools</h2><p><a href=\"/word-search-maker\">Make a word search</a> · <a href=\"/math-worksheet-generator\">Print a math worksheet</a> · <a href=\"/random-name-picker\">Pick a name at random</a></p></aside><p><a href=\"/free-resources\">Browse all free K–6 reference sheets</a></p>",
+  "nav": "resources",
+  "scripts": [
+    "js/classroom.js"
+  ]
+}
