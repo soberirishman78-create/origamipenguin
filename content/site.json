@@ -309,8 +309,8 @@
   },
   {
     "slug": "index.html",
-    "title": "Origami Penguin | Read, Learn, Create, Relax & Play",
-    "description": "Discover fiction, free K-6 printables, educational books, origami tutorials, relaxation videos, and browser games from Origami Penguin.",
+    "title": "Free Origami Tutorials & Classroom Printables | Origami Penguin",
+    "description": "Fold a paper penguin, print K–6 reference sheets, or make a custom word search and math worksheet. Free illustrated lessons and tools for teachers and families.",
     "nav": "home",
     "noindex": false,
     "styles": "",
@@ -320,7 +320,7 @@
         "@type": "WebSite",
         "name": "Origami Penguin",
         "url": "https://origamipenguin.com/",
-        "description": "Explore books by Jeremy Kelly, notes on writing and educational creation, origami tutorials, and relaxing soundscapes."
+        "description": "Free illustrated origami tutorials, classroom tools, K–6 printables and books by Jeremy Kelly."
       }
     ],
     "scripts": [],

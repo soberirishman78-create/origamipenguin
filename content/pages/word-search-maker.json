@@ -1,0 +1,11 @@
+{
+  "slug": "word-search-maker.html",
+  "heading": "Free printable word search maker",
+  "title": "Free printable word search maker | Origami Penguin",
+  "description": "Turn a spelling list into a 12 × 12 puzzle. Find words across or down, then print the puzzle and answer key separately.",
+  "body": "<p>Turn a spelling list into a 12 × 12 puzzle. Find words across or down, then print the puzzle and answer key separately.</p><section class=\"studio\" id=\"word-search-maker\"><div class=\"setup\"><label>Enter 1–12 words, one per line or separated by commas. Use 2–12 letters (A–Z) per word.<textarea id=\"words\" rows=\"4\" maxlength=\"300\">penguin, paper, fold, wing, crane, crease, beak, heart</textarea></label><button type=\"button\" id=\"make\">Make puzzle</button><button type=\"button\" id=\"key\">Show answers</button><button type=\"button\" id=\"print\">Print worksheet</button></div><p role=\"status\" id=\"notice\"></p><div id=\"sheet\"></div></section><noscript>Enable JavaScript to use this tool.</noscript><aside class=\"related-experience\"><h2>Free classroom tools</h2><p><a href=\"/word-search-maker\">Make a word search</a> · <a href=\"/math-worksheet-generator\">Print a math worksheet</a> · <a href=\"/random-name-picker\">Pick a name at random</a></p></aside><p><a href=\"/free-resources\">Browse all free K–6 reference sheets</a></p>",
+  "nav": "resources",
+  "scripts": [
+    "js/classroom.js"
+  ]
+}
