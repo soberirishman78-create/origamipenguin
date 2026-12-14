@@ -2,29 +2,41 @@ import {sources,tools} from '../lib/traffic.js';
 
 const issuer='https://curly-limit-f78a.cloudflareaccess.com';
 const audience='0eeed24d4f2165be62eb7a9c0901445b1862228d1265e5dc0ac37402edd51c45';
-const bytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+function bytes(s){
+  const b64=s.replaceAll('-','+').replaceAll('_','/');
+  const raw=atob(b64.padEnd(Math.ceil(b64.length/4)*4,'='));
+  return Uint8Array.from(raw,c=>c.charCodeAt(0));
+}
 const decode=s=>JSON.parse(new TextDecoder().decode(bytes(s)));
 
 async function authorized(request){
   const url=new URL(request.url);
-  if(url.origin!=='https://origamipenguin.com'||url.pathname!=='/traffic')return false;
+  if(url.origin!=='https://origamipenguin.com'||url.pathname!=='/traffic')return 'address';
+  let phase='session';
   try{
-    const parts=request.headers.get('Cf-Access-Jwt-Assertion')?.split('.');
-    if(parts?.length!==3)return false;
+    const assertion=request.headers.get('Cf-Access-Jwt-Assertion') ||
+      request.headers.get('Cookie')?.match(/(?:^|;\s*)CF_Authorization=([^;]+)/)?.[1];
+    const parts=assertion?.split('.');
+    if(parts?.length!==3)return phase;
+    phase='format';
     const [head,payload,signature]=parts, header=decode(head), claims=decode(payload);
     const now=Date.now()/1000;
+    phase='identity';
     if(header.alg!=='RS256'||!header.kid||claims.iss!==issuer||
        !Array.isArray(claims.aud)||!claims.aud.includes(audience)||
        !Number.isFinite(claims.exp)||claims.exp<=now||claims.nbf>now||
-       !claims.email||claims.type!=='app')return false;
+       !claims.email||claims.type!=='app')return phase;
+    phase='key service';
     const res=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',cf:{cacheTtl:300,cacheEverything:true}});
-    if(!res.ok)return false;
+    if(!res.ok)return phase;
     const key=(await res.json()).keys.find(k=>k.kid===header.kid);
-    if(!key)return false;
+    if(!key)return 'key rotation';
+    phase='key format';
     const alg={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
-    const pub=await crypto.subtle.importKey('jwk',key,alg,false,['verify']);
-    return await crypto.subtle.verify(alg,pub,bytes(signature),new TextEncoder().encode(head+'.'+payload));
-  }catch{return false}
+    const pub=await crypto.subtle.importKey('jwk',{kty:'RSA',e:key.e,n:key.n,alg:'RS256',ext:true},alg,false,['verify']);
+    phase='signature';
+    return await crypto.subtle.verify(alg,pub,bytes(signature),new TextEncoder().encode(head+'.'+payload)) ? null : phase;
+  }catch{return phase}
 }
 
 const headers={'Cache-Control':'private, no-store','Content-Type':'text/html; charset=utf-8',
@@ -37,7 +49,8 @@ const escape=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replace
 const label=s=>escape(s==='/'?'Home':s.split('/').pop().replace(/\.pdf$/,'').replaceAll('-',' '));
 
 export async function onRequest({request,env}){
-  if(!await authorized(request))return reply('Access required',403);
+  const issue=await authorized(request);
+  if(issue)return reply('Access required. Please sign in again ('+issue+').',403);
   if(request.method!=='GET')return reply('GET only',405);
   const n=Number(new URL(request.url).searchParams.get('days'));
   const days=[7,30,90].includes(n)?n:30;
