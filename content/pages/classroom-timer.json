@@ -1,0 +1,12 @@
+{
+  "slug": "classroom-timer.html",
+  "heading": "Classroom countdown timer",
+  "title": "Classroom countdown timer | Origami Penguin",
+  "description": "Set a silent countdown for reading, transitions or group work. Pause, resume or open the timer full screen.",
+  "nav": "resources",
+  "toolkit": true,
+  "body": "<p class=\"tk-intro\">Set a silent countdown for reading, transitions or group work. Pause, resume or open the timer full screen.</p>\n<section class=\"tk\" id=\"classroom-timer\">\n<form autocomplete=\"off\" novalidate><label>Minutes<input type=\"number\" id=\"mins\" value=\"5\" min=\"0\" max=\"180\" required></label><label>Seconds<input type=\"number\" id=\"secs\" value=\"0\" min=\"0\" max=\"59\" required></label><div class=\"wide tk-actions\"><button id=\"go\">Start</button><button type=\"button\" id=\"reset\">Reset</button><button type=\"button\" id=\"screen\">Full screen</button></div></form>\n<p id=\"feedback\" role=\"status\"></p>\n<div id=\"result\"></div>\n</section>\n<noscript>Turn on JavaScript to use this tool.</noscript>\n<aside class=\"related-experience\"><h2>Classroom tip</h2><p>Give students a visible goal. For a five-minute writing sprint, spend the last minute rereading the final sentence.</p>\n<p>Entries stay in this tab. Use nicknames for students. Clear the form before sharing a device.</p>\n<a href=\"/classroom-tools\">All 10 free classroom tools</a> · <a href=\"/free-resources\">K–6 printables</a></aside>",
+  "scripts": [
+    "js/toolkit.js"
+  ]
+}

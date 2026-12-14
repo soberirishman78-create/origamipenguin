@@ -1,0 +1,58 @@
+.tk-intro{font-size:1.16rem;max-width:68ch}
+.tk,.tk-list{--ink:#13384a;--accent:#116359;--edge:#bed8d2;color:var(--ink)}
+.tk-list,.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:1rem;margin-bottom:2rem}
+.tk-list a,.teams section{border:1px solid var(--edge);padding:1.25rem;border-radius:12px;background:#fff;text-decoration:none;color:var(--ink)}
+.tk-list strong{display:block;color:var(--accent);font-size:1.14rem;margin-bottom:.5rem;text-decoration:underline;text-underline-offset:4px}
+.tk-list a:hover{background:#ebf6f2}
+.tk form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1rem;padding:clamp(14px,3vw,28px);border-radius:16px;background:#e8f4ef}
+.tk .wide{grid-column:1/-1}
+.tk label{font-weight:650;min-width:0}
+.tk :is(input,textarea,button){font:inherit;border:1px solid #597e78;border-radius:8px;background:white;padding:.65rem .9rem;color:var(--ink);box-sizing:border-box}
+.tk :is(input,textarea){width:100%;min-width:0;display:block;font-weight:400;margin-top:.4rem}
+.tk textarea{resize:vertical}
+.tk-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.tk button{font-weight:650;cursor:pointer;min-height:44px}
+.tk button:disabled{cursor:default;opacity:.55}
+.tk #go,.tk button:enabled:hover,.tk button[aria-pressed=true]{background:var(--accent);color:white}
+.tk :focus-visible{outline:3px solid #d46a22;outline-offset:3px}
+#feedback{font-weight:600}
+#result:not(:empty){background:white;padding:clamp(10px,3vw,30px);border:1px solid var(--edge);border-radius:14px;overflow-x:auto}
+#result h2,.teams h3{margin-top:0}
+#result h2,.teams,.desks,.digits,.certificate{text-align:center}
+.desks{display:grid;gap:9px;grid-template-columns:repeat(var(--cols),minmax(85px,1fr))}
+.desks button{overflow-wrap:anywhere;min-height:70px;padding:5px;border-bottom-width:4px}
+.teams section{background:#f5faf8}
+.teams h3{border-bottom:1px solid var(--edge);padding-bottom:.5em}
+.spelling{display:grid;gap:.8rem 3.4rem;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));padding-left:2em}
+.spelling li{border-bottom:1px solid #587680;min-height:2rem}
+.fold-card{display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;border:1px solid var(--ink)}
+.fold-card div{padding:1rem;text-align:center;display:grid;place-items:center;font-weight:600;min-height:80px;min-width:0}
+.fold-card div+div{border-left:2px dotted #597e78;background:#f5faf8}
+.tk table{margin:auto;border-collapse:collapse;text-align:center;width:100%;max-width:620px;font-variant-numeric:tabular-nums}
+.tk :is(th,td){padding:.45em;border:1px solid var(--edge)}
+.tk th{background:var(--ink);color:white}
+.tk tr.current{background:#fce2a5;font-weight:bold;outline:2px solid var(--ink)}
+.tk .certificate{border:8px double #996d28;padding:5% 4%;font:1.15rem/1.4 Georgia,serif;color:#123a4c}
+.tk .certificate div:first-child{color:#996d28}
+.tk .certificate :is(h2,h3){font:italic bold clamp(1.65rem,4vw,3rem)/1.15 Georgia,serif;color:#10574d;margin:.7em 0}
+.tk .certificate h3{border-bottom:1px solid #996d28;padding-bottom:.35em}
+.digits{font:700 clamp(48px,16vw,190px)/1.25 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.tk:fullscreen{background:white;overflow:auto;padding:3vw}
+.tk:fullscreen .digits{font-size:min(21vw,40vh)}
+.tk [hidden]{display:none}
+@media print{
+ body:has(.tk) :is(header,footer,nav,.skip-link,.breadcrumbs,.tk-intro,.tk form,#feedback,.related-experience,h1){display:none!important}
+ .tk #result{padding:0;border:none;overflow:visible}
+ .tk #result *{color:black;background:white}
+ .teams{grid-template-columns:repeat(3,1fr);gap:8pt}
+ .teams section,.fold-card,.spelling li,.tk tr,.certificate,.desks button{break-inside:avoid}
+ .desks{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4pt}
+ .desks button{display:block!important;border:1px solid black;min-height:36pt;font-size:10pt}
+ .spelling{grid-template-columns:repeat(2,minmax(0,1fr));gap:8pt 38pt}
+ .spelling li{min-height:25pt}
+ .fold-card div{min-height:1.05in;font-size:13pt}
+ .tk table{display:table}
+ .tk :is(th,td){padding:2pt}
+ .tk .certificate :is(h2,h3){font-size:23pt}
+ .tk .certificate{padding:6% 4%}
+}

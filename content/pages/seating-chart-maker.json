@@ -1,0 +1,12 @@
+{
+  "slug": "seating-chart-maker.html",
+  "heading": "Classroom seating chart maker",
+  "title": "Classroom seating chart maker | Origami Penguin",
+  "description": "Set the number of columns and arrange up to 60 desks. Select two seats to swap them, including an empty desk.",
+  "nav": "resources",
+  "toolkit": true,
+  "body": "<p class=\"tk-intro\">Set the number of columns and arrange up to 60 desks. Select two seats to swap them, including an empty desk.</p>\n<section class=\"tk\" id=\"seating-chart-maker\">\n<form autocomplete=\"off\" novalidate><label class=\"wide\">One name per line · up to 60 students<textarea id=\"entries\" rows=\"6\" maxlength=\"6000\" spellcheck=\"false\" autocorrect=\"off\">Alex\nBo\nCasey\nDrew\nEli\nFinn\nGray\nHarper</textarea></label><label>Columns across the room<input type=\"number\" id=\"count\" value=\"4\" min=\"1\" max=\"8\" required></label><div class=\"wide tk-actions\"><button id=\"go\">Arrange in order</button><button type=\"button\" id=\"mix\">Shuffle seats</button><button type=\"button\" id=\"print\">Print / Save PDF</button><button type=\"button\" id=\"clear\">Clear</button></div></form>\n<p id=\"feedback\" role=\"status\"></p>\n<div id=\"result\"></div>\n</section>\n<noscript>Turn on JavaScript to use this tool.</noscript>\n<aside class=\"related-experience\"><h2>Classroom tip</h2><p>The top row faces the board. Use an empty seat to leave space near the front, then print a copy for your substitute.</p>\n<p>Entries stay in this tab. Use nicknames for students. Clear the form before sharing a device.</p>\n<a href=\"/classroom-tools\">All 10 free classroom tools</a> · <a href=\"/free-resources\">K–6 printables</a></aside>",
+  "scripts": [
+    "js/toolkit.js"
+  ]
+}

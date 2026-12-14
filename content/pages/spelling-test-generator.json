@@ -1,0 +1,12 @@
+{
+  "slug": "spelling-test-generator.html",
+  "heading": "Printable spelling test generator",
+  "title": "Printable spelling test generator | Origami Penguin",
+  "description": "Make a numbered spelling test with blank lines and a separate teacher key. Add up to 30 words, one per line.",
+  "nav": "resources",
+  "toolkit": true,
+  "body": "<p class=\"tk-intro\">Make a numbered spelling test with blank lines and a separate teacher key. Add up to 30 words, one per line.</p>\n<section class=\"tk\" id=\"spelling-test-generator\">\n<form autocomplete=\"off\" novalidate><label class=\"wide\">Spelling words<textarea id=\"entries\" rows=\"6\" maxlength=\"6000\" spellcheck=\"false\" autocorrect=\"off\">paper\nfold\nwing\nfeather\npenguin\ncolony</textarea></label><label>Test title<input id=\"title\" value=\"Weekly spelling test\" maxlength=\"50\"></label><div class=\"wide tk-actions\"><button id=\"go\">Make test</button><button type=\"button\" id=\"answers\">Show answer key</button><button type=\"button\" id=\"print\">Print / Save PDF</button><button type=\"button\" id=\"clear\">Clear</button></div></form>\n<p id=\"feedback\" role=\"status\"></p>\n<div id=\"result\"></div>\n</section>\n<noscript>Turn on JavaScript to use this tool.</noscript>\n<aside class=\"related-experience\"><h2>Classroom tip</h2><p>Read the word, use it in a sentence and repeat it. Print the blank test first, then switch to the key for marking.</p>\n<p>Entries stay in this tab. Use nicknames for students. Clear the form before sharing a device.</p>\n<a href=\"/classroom-tools\">All 10 free classroom tools</a> · <a href=\"/free-resources\">K–6 printables</a></aside>",
+  "scripts": [
+    "js/toolkit.js"
+  ]
+}

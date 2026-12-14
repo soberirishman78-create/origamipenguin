@@ -1,0 +1,12 @@
+{
+  "slug": "flashcard-maker.html",
+  "heading": "Printable flashcard maker",
+  "title": "Printable flashcard maker | Origami Penguin",
+  "description": "Make up to 30 foldable flashcards. Put a question and answer on each line, separated by a vertical bar.",
+  "nav": "resources",
+  "toolkit": true,
+  "body": "<p class=\"tk-intro\">Make up to 30 foldable flashcards. Put a question and answer on each line, separated by a vertical bar.</p>\n<section class=\"tk\" id=\"flashcard-maker\">\n<form autocomplete=\"off\" novalidate><label class=\"wide\">One pair per line · question | answer<textarea id=\"entries\" rows=\"6\" maxlength=\"6000\" spellcheck=\"false\" autocorrect=\"off\">7 × 8 | 56\nHalf of 18 | 9\nHow many sides does a hexagon have? | 6\nThree quarters as a decimal | 0.75</textarea></label><div class=\"wide tk-actions\"><button id=\"go\">Make cards</button><button type=\"button\" id=\"print\">Print / Save PDF</button><button type=\"button\" id=\"clear\">Clear</button></div></form>\n<p id=\"feedback\" role=\"status\"></p>\n<div id=\"result\"></div>\n</section>\n<noscript>Turn on JavaScript to use this tool.</noscript>\n<aside class=\"related-experience\"><h2>Classroom tip</h2><p>Cut around each card and fold along the dotted line with the printed sides facing out. Try recalling the answer before turning it over.</p>\n<p>Entries stay in this tab. Use nicknames for students. Clear the form before sharing a device.</p>\n<a href=\"/classroom-tools\">All 10 free classroom tools</a> · <a href=\"/free-resources\">K–6 printables</a></aside>",
+  "scripts": [
+    "js/toolkit.js"
+  ]
+}
