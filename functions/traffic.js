@@ -27,8 +27,9 @@ async function authorized(request){
        !Number.isFinite(claims.exp)||claims.exp<=now||claims.nbf>now||
        !claims.email||claims.type!=='app')return phase;
     phase='key service';
-    const res=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',cf:{cacheTtl:300,cacheEverything:true}});
-    if(!res.ok)return phase;
+    const res=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'manual',headers:{Accept:'application/json'}});
+    if(!res.ok)return phase+' '+res.status;
+    phase='public keys';
     const key=(await res.json()).keys.find(k=>k.kid===header.kid);
     if(!key)return 'key rotation';
     phase='key format';
