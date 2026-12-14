@@ -97,7 +97,7 @@ def enhance(name,body,p,root):
  if name=='free-resources.html':body=resources(body,root)
  if name=='chill-corner.html':body=chill(body,root)
  if name in ('free-resources.html','origami-for-teachers.html','index.html'):
-  tools='<aside class="related-experience"><h2>Free classroom tools</h2><p><a href="/word-search-maker">Make a word search</a> · <a href="/math-worksheet-generator">Print a math worksheet</a> · <a href="/random-name-picker">Pick a name at random</a></p></aside>'
+  tools='<aside class="related-experience"><h2><a href="/classroom-tools">All 10 free classroom tools →</a></h2><p><a href="/word-search-maker">Make a word search</a> · <a href="/math-worksheet-generator">Print a math worksheet</a> · <a href="/random-name-picker">Pick a name at random</a></p></aside>'
   body=body.replace('</nav>','</nav>'+tools,1) if name=='index.html' else body+tools
  if name in ('crane-tutorial.html','penguin-tutorial.html','heart-tutorial.html'):
   body+='<aside class="related-experience"><h2>Have another sheet of paper?</h2><p><a href="/fractions-with-paper">Show why two quarters equal one half</a> in a 20-minute lesson for grades 3–4. For a group project, <a href="/supplies">choose paper for the class</a>.</p></aside>'
@@ -105,6 +105,8 @@ def enhance(name,body,p,root):
   body=body.replace('<article class="book-card" data-category="homeschool"><a class="book-cover" href="https://www.amazon.com/dp/B0H5L46MQK"', '<article id="fourth-grade-math" class="book-card" data-category="homeschool"><a class="book-cover" href="https://www.amazon.com/dp/B0H5L46MQK"')
  if name=='fractions-with-paper.html':
   body+='<aside class="related-experience"><h2>More fourth-grade practice</h2><p>For more work on fractions and multiplication, see <a href="/textbooks#fourth-grade-math">My Big Fourth Grade Math, Science &amp; Social Studies Workbook</a>. The book is optional. This lesson is free.</p></aside>'
+ if 'js/classroom.js' in p.get('scripts',[]):
+  body=body.replace('<h2>Free classroom tools</h2>', '<h2><a href="/classroom-tools">All 10 free classroom tools →</a></h2>')
  body=related(name,body,p)
  newsletter=json.loads((root/'content/newsletter.json').read_text(encoding='utf-8'))
  if newsletter.get('signupUrl') and not newsletter['signupUrl'].startswith('https://'):raise ValueError('Newsletter signup URL must be public HTTPS')

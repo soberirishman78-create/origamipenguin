@@ -1,0 +1,12 @@
+{
+  "slug": "random-group-generator.html",
+  "heading": "Random student group generator",
+  "title": "Random student group generator | Origami Penguin",
+  "description": "Split a class into balanced teams. Choose the number of groups, shuffle again or print the list.",
+  "nav": "resources",
+  "toolkit": true,
+  "body": "<p class=\"tk-intro\">Split a class into balanced teams. Choose the number of groups, shuffle again or print the list.</p>\n<section class=\"tk\" id=\"random-group-generator\">\n<form autocomplete=\"off\" novalidate><label class=\"wide\">One name per line · up to 60 students<textarea id=\"entries\" rows=\"6\" maxlength=\"6000\" spellcheck=\"false\" autocorrect=\"off\">Alex\nBo\nCasey\nDrew\nEli\nFinn\nGray\nHarper</textarea></label><label>Number of groups<input type=\"number\" id=\"count\" value=\"3\" min=\"1\" max=\"60\" required></label><div class=\"wide tk-actions\"><button id=\"go\">Shuffle groups</button><button type=\"button\" id=\"print\">Print / Save PDF</button><button type=\"button\" id=\"clear\">Clear</button></div></form>\n<p id=\"feedback\" role=\"status\"></p>\n<div id=\"result\"></div>\n</section>\n<noscript>Turn on JavaScript to use this tool.</noscript>\n<aside class=\"related-experience\"><h2>Classroom tip</h2><p>For a class of 23, choose five groups. Three groups will have five students and two will have four. Rotate the recorder each round.</p>\n<p>Entries stay in this tab. Use nicknames for students. Clear the form before sharing a device.</p>\n<a href=\"/classroom-tools\">All 10 free classroom tools</a> · <a href=\"/free-resources\">K–6 printables</a></aside>",
+  "scripts": [
+    "js/toolkit.js"
+  ]
+}
