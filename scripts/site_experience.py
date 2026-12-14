@@ -98,6 +98,12 @@ def enhance(name,body,p,root):
  if name=='chill-corner.html':body=chill(body,root)
  if name in ('free-resources.html','origami-for-teachers.html','index.html'):
   tools='<aside class="related-experience"><h2><a href="/classroom-tools">All 10 free classroom tools →</a></h2><p><a href="/word-search-maker">Make a word search</a> · <a href="/math-worksheet-generator">Print a math worksheet</a> · <a href="/random-name-picker">Pick a name at random</a></p></aside>'
+  extras = {
+   'index.html': [('flashcard-maker','Print flashcards'),('classroom-timer','Start a timer')],
+   'free-resources.html': [('spelling-test-generator','Print a spelling test'),('certificate-maker','Make an award')],
+   'origami-for-teachers.html': [('random-group-generator','Create groups'),('seating-chart-maker','Plan seats'),('grading-calculator','Grade a quiz')]
+  }
+  tools=tools.replace('</p>', ''.join(' · <a href="/'+k+'">'+v+'</a>' for k,v in extras[name])+'</p>')
   body=body.replace('</nav>','</nav>'+tools,1) if name=='index.html' else body+tools
  if name in ('crane-tutorial.html','penguin-tutorial.html','heart-tutorial.html'):
   body+='<aside class="related-experience"><h2>Have another sheet of paper?</h2><p><a href="/fractions-with-paper">Show why two quarters equal one half</a> in a 20-minute lesson for grades 3–4. For a group project, <a href="/supplies">choose paper for the class</a>.</p></aside>'
@@ -107,6 +113,111 @@ def enhance(name,body,p,root):
   body+='<aside class="related-experience"><h2>More fourth-grade practice</h2><p>For more work on fractions and multiplication, see <a href="/textbooks#fourth-grade-math">My Big Fourth Grade Math, Science &amp; Social Studies Workbook</a>. The book is optional. This lesson is free.</p></aside>'
  if 'js/classroom.js' in p.get('scripts',[]):
   body=body.replace('<h2>Free classroom tools</h2>', '<h2><a href="/classroom-tools">All 10 free classroom tools →</a></h2>')
+ next_tools = {
+  "random-group-generator.html": [
+    [
+      "seating-chart-maker",
+      "Arrange desks for group work"
+    ],
+    [
+      "classroom-timer",
+      "Time a practice round"
+    ]
+  ],
+  "seating-chart-maker.html": [
+    [
+      "random-group-generator",
+      "Divide the class into teams"
+    ],
+    [
+      "random-name-picker",
+      "Pick a student"
+    ]
+  ],
+  "classroom-timer.html": [
+    [
+      "certificate-maker",
+      "Print an award"
+    ],
+    [
+      "random-group-generator",
+      "Divide the class into teams"
+    ]
+  ],
+  "certificate-maker.html": [
+    [
+      "grading-calculator",
+      "Score a quiz"
+    ],
+    [
+      "seating-chart-maker",
+      "Arrange desks for group work"
+    ]
+  ],
+  "grading-calculator.html": [
+    [
+      "spelling-test-generator",
+      "Make a spelling test"
+    ],
+    [
+      "math-worksheet-generator",
+      "Make a math worksheet"
+    ]
+  ],
+  "spelling-test-generator.html": [
+    [
+      "flashcard-maker",
+      "Print practice cards"
+    ],
+    [
+      "grading-calculator",
+      "Score a quiz"
+    ]
+  ],
+  "flashcard-maker.html": [
+    [
+      "spelling-test-generator",
+      "Make a spelling test"
+    ],
+    [
+      "classroom-timer",
+      "Time a practice round"
+    ]
+  ],
+  "random-name-picker.html": [
+    [
+      "random-group-generator",
+      "Divide the class into teams"
+    ],
+    [
+      "seating-chart-maker",
+      "Arrange desks for group work"
+    ]
+  ],
+  "math-worksheet-generator.html": [
+    [
+      "grading-calculator",
+      "Score a quiz"
+    ],
+    [
+      "flashcard-maker",
+      "Print practice cards"
+    ]
+  ],
+  "word-search-maker.html": [
+    [
+      "spelling-test-generator",
+      "Make a spelling test"
+    ],
+    [
+      "flashcard-maker",
+      "Print practice cards"
+    ]
+  ]
+}
+ if name in next_tools:
+  choices = ['<a href="/'+slug+'">'+label+'</a>' for slug,label in next_tools[name]]
+  body += '<aside class="related-experience"><h2>Next steps for your lesson</h2><p>'+' · '.join(choices)+'</p></aside>'
  body=related(name,body,p)
  newsletter=json.loads((root/'content/newsletter.json').read_text(encoding='utf-8'))
  if newsletter.get('signupUrl') and not newsletter['signupUrl'].startswith('https://'):raise ValueError('Newsletter signup URL must be public HTTPS')

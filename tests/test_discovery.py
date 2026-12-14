@@ -7,6 +7,9 @@ class DiscoveryTests(unittest.TestCase):
     def test_counter_contract(self):
         subprocess.run(['node','tests/metrics.test.mjs'],cwd=ROOT,check=True,capture_output=True)
 
+    def test_traffic_access(self):
+        subprocess.run(['node','tests/traffic.test.mjs'],cwd=ROOT,check=True,capture_output=True)
+
     def test_resource_topics_and_packs(self):
         text=(ROOT/'free-resources.html').read_text(encoding='utf-8')
         self.assertIn('id="resource-query"',text);self.assertIn('id="resource-topic"',text)
@@ -25,5 +28,5 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(chill.count('data-format="short"'),37)
         self.assertEqual(chill.count('data-seconds='),83)
         for key in ['chill-format','chill-duration','chill-sound','chill-shuffle-shorts','chill-shuffle-filtered']:self.assertIn('id="'+key+'"',chill)
-        routes=json.loads((ROOT/'_routes.json').read_text());self.assertEqual(routes['include'],['/api/events'])
+        routes=json.loads((ROOT/'_routes.json').read_text());self.assertEqual(routes['include'],['/api/events','/traffic'])
         self.assertIsNone(json.loads((ROOT/'content/newsletter.json').read_text())['signupUrl'])
