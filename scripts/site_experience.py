@@ -218,6 +218,14 @@ def enhance(name,body,p,root):
  if name in next_tools:
   choices = ['<a href="/'+slug+'">'+label+'</a>' for slug,label in next_tools[name]]
   body += '<aside class="related-experience"><h2>Next steps for your lesson</h2><p>'+' · '.join(choices)+'</p></aside>'
+ if name in ('index.html','free-resources.html','classroom-tools.html','origami-for-teachers.html'):
+  winter='<aside class="related-experience"><h2><a href="/january">Free January activities for grades 2–4</a></h2><p>Print a five-day goal tracker, a mitten graph, a paper fractions activity and a winter writing prompt. Teacher key included.</p></aside>'
+  if name=='index.html':
+   body=body.replace('<section class="explore-feature"><h2>What’s new',winter+'<section class="explore-feature"><h2>What’s new',1)
+  elif '</h1>' in body:
+   body=body.replace('</h1>','</h1>'+winter,1)
+  else:
+   body+=winter
  body=related(name,body,p)
  newsletter=json.loads((root/'content/newsletter.json').read_text(encoding='utf-8'))
  if newsletter.get('signupUrl') and not newsletter['signupUrl'].startswith('https://'):raise ValueError('Newsletter signup URL must be public HTTPS')
